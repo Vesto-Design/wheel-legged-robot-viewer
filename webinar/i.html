@@ -1,0 +1,8 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Image</title><style>html,body{margin:0;height:100%;background:#fff;overflow:hidden}a{display:block;height:100%}img{display:block;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s}img.on{opacity:1}body.contain img{object-fit:contain}body.soft{background:#F5F5F9}</style></head><body><a id="a" target="_blank" rel="noopener"><img id="i" alt=""></a><script>
+var A={hero:['hero.jpg','The finished rover, rendered in KeyShot'],portrait:['portrait.jpg','Engr. Owodolu Opeoluwa Emmanuel'],cad:['step-cad.jpg','The rover modelled in SolidWorks'],urdf:['step-urdf.jpg','A link and a joint in the URDF file'],gazebo:['step-gazebo.jpg','The rover in the Gazebo world'],rviz:['step-rviz.jpg','RViz view while driving'],simgazebo:['sim-gazebo.jpg','Gazebo with the rover under physics'],simrviz:['sim-rviz.jpg','RViz with camera feeds and the laser scan'],ig:['ig.jpg','The vesto_n_ Instagram grid'],ebook:['ebook.jpg','The From CAD to Robot ebook, front and back']};
+var h=location.hash.slice(1).split('~'),k=A[h[0]]||A.hero,i=document.getElementById('i'),a=document.getElementById('a');
+if(h.indexOf('contain')>0)document.body.className='contain soft';
+i.onload=function(){i.className='on'};i.src='img/'+k[0];i.alt=k[1];
+a.href=h[0]=='ig'?'https://instagram.com/vesto_n_':h[0]=='ebook'?'https://tr.ee/Ebook_CADtoRobot':'img/'+k[0];
+document.addEventListener('contextmenu',function(e){e.preventDefault()});
+</script></body></html>
