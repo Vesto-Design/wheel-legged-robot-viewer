@@ -64,7 +64,9 @@ try:
 except Exception:
     pass
 for i in range(nfr):
-    piv.rotation_euler = (0, 0, math.radians(yaw0 + a0 + 180.0 * i / nfr))
+    t = i / (nfr - 1)
+    t = 0.5 - 0.5 * math.cos(math.pi * t)  # ease in and out
+    piv.rotation_euler = (0, 0, math.radians(yaw0 + a0 + 180.0 * t))
     sc.render.filepath = os.path.join(outdir, "f%03d.png" % i)
     bpy.ops.render.render(write_still=True)
 print("DONE", dim)
